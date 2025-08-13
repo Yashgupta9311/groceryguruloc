@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>CompareKaro Loader</title>
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    svg {
+      width: 300px;
+      height: 300px;
+    }
+
+    .orbit-group {
+      animation: spin 6s linear infinite;
+      transform-origin: 150px 150px;
+    }
+
+    .rupee {
+      font: bold 60px Arial, sans-serif;
+      fill: white;
+      animation: pulse 2s infinite;
+    }
+
+    .pulse-circle {
+      animation: pulseCircle 2s infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.1);
+      }
+    }
+
+    @keyframes pulseCircle {
+
+      0%,
+      100% {
+        r: 60;
+      }
+
+      50% {
+        r: 65;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="circleClip">
+        <circle cx="150" cy="60" r="20" />
+      </clipPath>
+    </defs>
+
+    <!-- Center Green Circle -->
+    <circle class="pulse-circle" cx="150" cy="150" r="60" fill="#4CAF50" />
+
+    <!-- ₹ Symbol -->
+    <text class="rupee" x="150" y="165" text-anchor="middle">₹</text>
+
+    <!-- One Rotating Image (Zepto) in Circle Clip -->
+    <g class="orbit-group">
+      <image href="zepto.png" x="130" y="40" width="40" height="40" clip-path="url(#circleClip)" />
+      <image href="swiggy.png" x="130" y="40" width="40" height="40" transform="rotate(72 150 150)"
+        clip-path="url(#circleClip)" />
+      <image href="amazon.png" x="130" y="40" width="40" height="40" transform="rotate(144 150 150)"
+        clip-path="url(#circleClip)" />
+      <image href="bb.png" x="130" y="40" width="40" height="40" transform="rotate(216 150 150)"
+        clip-path="url(#circleClip)" />
+      <image href="blinkit.png" x="130" y="40" width="40" height="40" transform="rotate(288 150 150)"
+        clip-path="url(#circleClip)" />
+    </g>
+
+
+    <!-- Footer -->
+    <text x="150" y="290" text-anchor="middle" font-size="15" fill="#000" font-weight="bold">
+      Comparing best prices...
+    </text>
+  </svg>
+</body>
+
+</html>
