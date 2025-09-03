@@ -32,10 +32,10 @@ await page.setExtraHTTPHeaders({
     return items.map(item => {
 
       const title = item.querySelector('div[class*="novMV"]')?.innerText || '';
-      const price = item.querySelector('div[class*="sc-aXZVg jLtxeJ _2Pf8a"]')?.innerText || '';
-      const mrp = item.querySelector('div[class*="sc-aXZVg dldAH _2Pf8a _170Kx"]')?.innerText || `${price}`;
-      const weight = item.querySelector('div[class*="_1hE_7"]')?.innerText || '';
-      const image = item.querySelector('img[class*="sc-imWYAI eOLMWE _1NxA5"]')?.src || '';
+      const price = item.querySelector('div[class*="sc-aXZVg jLtxeJ _1bWTz"]')?.innerText || '';
+      const mrp = item.querySelector('div[class*="sc-aXZVg doVisW _2KTMQ"]')?.innerText || `${price}`;
+      const weight = item.querySelector('div[class*="sc-aXZVg entQHA _3eIPt"]')?.innerText || '';
+      const image = item.querySelector('img[class*="sc-kAyceB kaxKFF _1NxA5"]')?.src || '';
       const link=""
       // const link = item.querySelector('a.h-full')?.href || '';
 

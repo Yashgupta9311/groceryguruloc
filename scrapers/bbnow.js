@@ -31,6 +31,7 @@ const products = await page.$$eval('div[class*="SKUDeck___StyledDiv"]', (items) 
     const ftitle = item.querySelector('h3.block')?.innerText || '';
     const title=`${label} ${ftitle}`.trim()
     const price = item.querySelector('span[class*="Pricing___StyledLabel"]')?.innerText || '';
+    const mrp = item.querySelector('span[class*="Pricing___StyledLabel2"]')?.innerText || '';
     const weight = 
     item.querySelector('span.truncate')?.innerText || 
     item.querySelector('span[class*="PackChanger"]')?.innerText || 
@@ -42,6 +43,7 @@ const products = await page.$$eval('div[class*="SKUDeck___StyledDiv"]', (items) 
       // label,
       title,
       price,
+      mrp,
       weight,
       image,
       link

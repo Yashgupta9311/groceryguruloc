@@ -22,13 +22,15 @@ import icecreampng from "../components/images/icecream.png"
 import vegetablespng from "../components/images/vegetables.png"
 import maggipng from "../components/images/maggi.png"
 import { Link } from "react-router-dom";
+import Loader from "../components/Loader";
 
 
 const Home = () => {
   const navigate = useNavigate()
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0)
-  const [location,setLocation]=useState("detecting")
+  const [location, setLocation] = useState("detecting")
+  const [loading, setLoading] = useState(false)
   const holdertext = [
     'search on "zepto"',
     'search on "amazonfresh"',
@@ -46,50 +48,59 @@ const Home = () => {
     return () => clearInterval(interval);
   }, []);
 
-const handleSearch = () => {
-  const lat = localStorage.getItem("lat");
-  const lon = localStorage.getItem("lon");
+  const handleSearch = () => {
+    const lat = localStorage.getItem("lat");
+    const lon = localStorage.getItem("lon");
 
-  if (query.trim()) {
-    navigate(`/compare?query=${encodeURIComponent(query)}&latitude=${lat}&longitude=${lon}`);
-  }
-};
+    if (query.trim()) {
+      navigate(`/compare?query=${encodeURIComponent(query)}&latitude=${lat}&longitude=${lon}`);
+      
+    }
+  };
 
-useEffect(() => {
-  if (navigator.geolocation) {
-    navigator.geolocation.getCurrentPosition(
-      async (pos) => {
-        const { latitude, longitude } = pos.coords;
-        localStorage.setItem("lat", latitude);
-        localStorage.setItem("lon", longitude);
+  useEffect(() => {
+    if (navigator.geolocation) {
+      setLoading(true)
 
-        try {
-          const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`, {
-            headers: {
-              "User-Agent": "GroceryGuru/1.0 (groceryguru.help@gmail.com)"
-            }
-          });
-          const data = await res.json();
-          const address = data?.address?.suburb || "new delhi";
-          const pin = data?.address?.postcode || "110001";
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const { latitude, longitude } = pos.coords;
+          localStorage.setItem("lat", latitude);
+          localStorage.setItem("lon", longitude);
 
-          setLocation(`${address},${pin}`)
-        } catch (err) {
-          console.error("Error fetching pincode:", err);
-          setLocation("Delhi");
+          try {
+            const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`, {
+              headers: {
+                "User-Agent": "GroceryGuru/1.0 (groceryguru.help@gmail.com)"
+              }
+            });
+
+            const data = await res.json();
+            const address = data?.address?.suburb || "new delhi";
+            const pin = data?.address?.postcode || "110001";
+
+            setLocation(`${address},${pin}`)
+          } catch (err) {
+            console.error("Error fetching pincode:", err);
+            setLocation("new delhi ,110001");
+          }
+          finally {
+            setLoading(false)
+          }
+        },
+        (err) => {
+          console.error("Location error:", err);
+          setLocation("new delhi ,110001");
+          setLoading(false)
         }
-      },
-      (err) => {
-        console.error("Location error:", err);
-        setLocation("Delhi");
-      }
-    );
-  } else {
-    setLocation("Geolocation not supported");
-  }
-}, []);
+      );
+    } else {
+      setLocation("Geolocation not supported");
+    }
+   
+  }, []);
 
-  
+
 
   return (
     <div>
@@ -103,7 +114,7 @@ useEffect(() => {
           </div>
           <div className="">
             <input
-              className="w-[150px] bg-gray-100 rounded-lg px-3 py-2 h-7 text-xs  sm:w-[300px] sm:h-8 md:max-w-[450px] "
+              className="w-[150px] bg-gray-100 rounded-lg px-3 py-2 h-7 text-xs  sm:w-[300px]  sm:h-8 md:max-w-[450px] "
               type="text"
               placeholder={holdertext[index]}
               value={query}
@@ -230,6 +241,7 @@ useEffect(() => {
 
 
         </div>
+        {loading && <Loader />}
       </div>
 
       <footer className="w-full h-40 custom md:h-65 ">
@@ -238,7 +250,7 @@ useEffect(() => {
           <div className="font-bold text-center text-sm md:text-xl  ">
             <span className="text-emerald-500 ">Grocery</span>
             <span className="text-amber-500"> Guru</span>
-            
+
           </div>
           <span className="text-xs md:text-sm  text-gray-100 block text-center p-3">© 2025 GroceryGuru | All rights reserved.</span>
           <span className="text-xs md:text-sm text-gray-100 block text-center p-3">Need help? contact us by droping a mail at <a href="mailto:groceryguru.help@gmail.com" target="_blank" ><b>groceryguru.help@gmail.com</b></a></span>

@@ -9,6 +9,7 @@ import swiggyLogo from "../components/images/swiggy.png";
 import Loader from "../components/Loader";
 import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import { Helmet } from "react-helmet";
+import { useLocation } from "react-router-dom";
 
 
 const storeLogos = {
@@ -19,6 +20,7 @@ const storeLogos = {
   blinkit: blinkitLogo,
   swiggy: swiggyLogo,
 };
+
 
 
 const ProductCard = ({ products }) => {
@@ -160,7 +162,7 @@ const Compare = () => {
                   onSearchEnter();
                 }
               }}
-              placeholder='Search for "products"...'
+              placeholder='Search for "products"'
               className="w-100 bg-gray-100 rounded-lg px-3 py-3"
             />
 
